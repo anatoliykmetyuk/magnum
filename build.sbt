@@ -50,8 +50,9 @@ lazy val root = project
 lazy val magnum = project
   .in(file("magnum"))
   .settings(
-    Test / fork := true,
+    Test / fork := false,
     publish / skip := false,
+    exportJars := false,
     libraryDependencies ++= Seq(
       "org.scalameta" %% "munit" % munitVersion % Test,
       "com.dimafeng" %% "testcontainers-scala-munit" % testcontainersVersion % Test,
@@ -72,8 +73,9 @@ lazy val magnumPg = project
   .in(file("magnum-pg"))
   .dependsOn(magnum)
   .settings(
-    Test / fork := true,
+    Test / fork := false,
     publish / skip := false,
+    exportJars := false,
     libraryDependencies ++= Seq(
       "org.postgresql" % "postgresql" % postgresDriverVersion % "provided",
       "org.scalameta" %% "munit" % munitVersion % Test,
@@ -89,8 +91,9 @@ lazy val magnumZio = project
   .in(file("magnum-zio"))
   .dependsOn(magnum)
   .settings(
-    Test / fork := true,
+    Test / fork := false,
     publish / skip := false,
+    exportJars := false,
     libraryDependencies ++= Seq(
       "dev.zio" %% "zio" % "2.1.12" % Provided,
       "org.scalameta" %% "munit" % munitVersion % Test,
